@@ -142,10 +142,10 @@ export default function PrivacyPolicy() {
                 <p>
                   Phone:{" "}
                   <a
-                    href="tel:+14022125964"
+                    href="tel:+14027399898"
                     className="text-primary underline"
                   >
-                    (402) 212-5964
+                    (402) 739-9898
                   </a>
                 </p>
                 <p>

@@ -17,7 +17,7 @@ const steps = [
     number: "2",
     icon: CalendarCheck,
     title: "Schedule Your Draw",
-    text: "Book online or call us at (402) 212-5964 to schedule your convenient in-home or in-facility blood draw.",
+    text: "Book online or call us at (402) 739-9898 to schedule your convenient in-home or in-facility blood draw.",
   },
   {
     number: "3",

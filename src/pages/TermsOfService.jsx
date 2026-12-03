@@ -211,13 +211,7 @@ export default function TermsOfService() {
                 </p>
                 <p>Omaha, Nebraska</p>
                 <p>
-                  Primary:{" "}
-                  <a href="tel:+14022125964" className="text-primary underline">
-                    (402) 212-5964
-                  </a>
-                </p>
-                <p>
-                  Alternate:{" "}
+                  Phone:{" "}
                   <a href="tel:+14027399898" className="text-primary underline">
                     (402) 739-9898
                   </a>

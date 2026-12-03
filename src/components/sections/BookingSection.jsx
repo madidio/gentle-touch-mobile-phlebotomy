@@ -177,7 +177,7 @@ export default function BookingSection() {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "Something went wrong. Please try again or call us at (402) 212-5964 or (402) 739-9898 to request an appointment."
+          : "Something went wrong. Please try again or call us at (402) 739-9898 to request an appointment."
       );
     } finally {
       setSubmitting(false);
@@ -211,17 +211,10 @@ export default function BookingSection() {
 
                 <div className="mt-1 space-y-1">
                   <a
-                    href="tel:+14022125964"
-                    className="block text-base font-semibold hover:text-highlight"
-                  >
-                    Primary: (402) 212-5964
-                  </a>
-
-                  <a
                     href="tel:+14027399898"
                     className="block text-base font-semibold hover:text-highlight"
                   >
-                    Alternate: (402) 739-9898
+                    (402) 739-9898
                   </a>
                 </div>
               </div>
@@ -632,17 +625,10 @@ export default function BookingSection() {
 
                     <div className="space-y-1">
                       <a
-                        href="tel:+14022125964"
-                        className="block text-base font-semibold hover:text-highlight"
-                      >
-                        Primary: (402) 212-5964
-                      </a>
-
-                      <a
                         href="tel:+14027399898"
                         className="block text-base font-semibold hover:text-highlight"
                       >
-                        Alternate: (402) 739-9898
+                        (402) 739-9898
                       </a>
                     </div>
                   </div>

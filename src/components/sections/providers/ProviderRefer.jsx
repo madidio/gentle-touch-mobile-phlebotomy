@@ -10,7 +10,7 @@ const options = [
   {
     icon: MessageSquare,
     title: "Front Desk Script",
-    text: "\"If getting to a lab is hard, call Gentle Touch Blood Draw at 402-212-5964. They come to you.\"",
+    text: "\"If getting to a lab is hard, call Gentle Touch Blood Draw at 402-739-9898. They come to you.\"",
   },
   {
     icon: Building2,
