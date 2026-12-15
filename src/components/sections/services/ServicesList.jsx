@@ -1,6 +1,9 @@
 import React from "react";
 import { Droplet, Clock, Moon, Heart, Calendar } from "lucide-react";
 
+// Set to false to hide the ASED service without affecting other services.
+const asedServiceEnabled = true;
+
 const services = [
   {
     icon: Droplet,
@@ -70,6 +73,35 @@ export default function ServicesList() {
             );
           })}
         </div>
+
+        {asedServiceEnabled && (
+          <article id="ased" className="mt-5 rounded-xl bg-muted p-6 shadow-gt sm:p-8">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent">
+                <Droplet className="h-6 w-6 text-secondary" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-heading text-lg font-semibold text-primary">
+                  Autologous Serum Eye Drops (ASED) – Mobile Blood Collection &amp; Serum Preparation
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+                  Gentle Touch Blood Draw, LLC works as an independent contractor with J Kohll RX Compounding Pharmacy to provide specialized mobile blood collection, serum preparation and specimen delivery for patients prescribed autologous serum eye drops.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/70">
+                  J Kohll RX handles all appointments, prescription processing, medication compounding and patient billing for this service. Please contact the pharmacy directly rather than using our regular booking or payment system.
+                </p>
+                <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+                  <a href="https://www.jkohllrx.com" className="inline-flex min-h-[50px] items-center justify-center rounded-xl bg-primary px-5 py-3 text-center font-semibold text-white transition hover:opacity-90">
+                    Contact J Kohll RX
+                  </a>
+                  <a href="tel:+14024080015" className="font-semibold text-primary underline">
+                    402-408-0015
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
       </div>
     </section>
   );
