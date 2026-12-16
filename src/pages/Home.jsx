@@ -1,3 +1,4 @@
+import ServiceChoices from "@/components/sections/ServiceChoices";
 import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
 import AboutHero from "@/components/sections/about/AboutHero";
@@ -18,10 +19,11 @@ function Home() {
 
       <main>
         <Hero />
+        <ServiceChoices />
+        <Testimonials />
         <Services />
         <AboutHero />
         <HomeProviders />
-        <Testimonials />
         <BookingSection />
       </main>
 
