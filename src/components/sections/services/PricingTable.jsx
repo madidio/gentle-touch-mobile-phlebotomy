@@ -1,3 +1,4 @@
+import {drawServices} from "../../../../shared/draw-services.mjs";
 import React from "react";
 
 const rows = [
@@ -16,6 +17,12 @@ const rows = [
     price: "$80.00",
     details: "Early-morning mobile appointments for fasting lab orders.",
   },
+  ...drawServices.filter(service => service.description).map(service => ({
+    service: service.label + " (Within 25 miles)",
+    price: "$" + (service.fee / 100).toFixed(2),
+    details: service.description + " Laboratory testing fees are separate.",
+    booking: "/?service=" + encodeURIComponent(service.value) + "#book",
+  })),
   {
     service: "Travel Fee (Beyond 25 miles)",
     price: "$0.75/mile",
@@ -73,6 +80,7 @@ export default function PricingTable() {
 
                   <td className="px-6 py-4 text-sm text-foreground/60">
                     {row.details}
+                    {row.booking && <a href={row.booking} className="mt-3 block font-semibold text-primary underline">Book this service</a>}
                   </td>
                 </tr>
               ))}
@@ -97,6 +105,7 @@ export default function PricingTable() {
 
               <p className="mt-2 text-sm text-foreground/60">
                 {row.details}
+                    {row.booking && <a href={row.booking} className="mt-3 block font-semibold text-primary underline">Book this service</a>}
               </p>
             </div>
           ))}

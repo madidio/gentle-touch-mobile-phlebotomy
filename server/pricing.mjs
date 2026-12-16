@@ -1,9 +1,11 @@
+import {drawServices} from '../shared/draw-services.mjs';
 import {SAME_DAY_RESCHEDULE} from '../shared/cancellation-policy.mjs';
 export const POLICY = 'Before the appointment calendar day (America/Chicago): refund minus $25. Same-day cancellations are nonrefundable, subject to applicable law and exceptions. Eligible refunds use the original payment method. ' + SAME_DAY_RESCHEDULE;
 export const POLICY_VERSION = '2026-11-10';
 export function collectionFee(drawType = 'Standard') {
-  if (!['Standard', 'Stat', 'Fasting', 'Not sure'].includes(drawType)) throw Object.assign(new Error('Choose a valid draw type.'), {status:400});
-  return drawType === 'Stat' ? 12000 : 8000;
+  const service = drawServices.find(service => service.value === drawType);
+  if (!service) throw Object.assign(new Error('Choose a valid draw type.'), {status:400});
+  return service.fee;
 }
 export function price(distanceMeters) {
   if (!Number.isSafeInteger(distanceMeters) || distanceMeters < 0) throw new Error('Invalid route distance');

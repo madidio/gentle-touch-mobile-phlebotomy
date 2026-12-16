@@ -1,3 +1,4 @@
+import {drawServices} from "../../../shared/draw-services.mjs";
 import {SAME_DAY_RESCHEDULE} from "../../../shared/cancellation-policy.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -62,7 +63,10 @@ function timeWindowLabel(window) {
 }
 
 export default function BookingSection() {
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm] = useState(() => {
+    const service = new URLSearchParams(window.location.search).get("service");
+    return {...initialForm, draw_type: drawServices.some(item => item.value === service) ? service : initialForm.draw_type};
+  });
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -89,6 +93,7 @@ export default function BookingSection() {
   const dayWindows = paymentsEnabled ? windowsForDay(form.preferred_date) : ['Morning (6am-9am)','Midday (9am-12pm)','Afternoon (1pm-4pm)','Evening (4pm-6pm)'];
   const isWindowAvailable = window => !paymentsEnabled || slots.some(slot=>slot.day===form.preferred_date && slot.time_window===window);
   const formatDay = day => new Intl.DateTimeFormat('en-US',{dateStyle:'full',timeZone:'America/Chicago'}).format(new Date(`${day}T12:00:00-06:00`));
+  const selectedService = drawServices.find(service => service.value === form.draw_type);
   const money = cents => `$${(cents/100).toFixed(2)}`;
 
   useEffect(() => {
@@ -275,7 +280,7 @@ export default function BookingSection() {
                         <span><span className="block font-semibold text-primary">{option.title}</span><span className="mt-1 block text-sm text-foreground/70">{option.description}</span></span>
                       </label>)}
                     </div>
-                    <p className="text-sm text-foreground/70">Blood draw: <strong>{form.draw_type==='Stat'?'$120':'$80'}</strong>. Includes the first 25 one-way driving miles from our Omaha business location to your visit address. Additional miles are $0.75 each.</p>
+                    <p className="text-sm text-foreground/70">Blood draw: <strong>{money(selectedService.fee)}</strong>. Includes the first 25 one-way driving miles from our Omaha business location to your visit address. Additional miles are $0.75 each.</p>
                     {bookingMethod==='invoice' && <p className="text-sm text-foreground/70">Your slot is held for up to 24 hours or until the window starts, whichever comes first. No payment is taken when you submit.</p>}
                   </fieldset>}
                   {/* Honeypot field */}
@@ -432,7 +437,7 @@ export default function BookingSection() {
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="draw_type" className={labelClass}>
-                        Type of Draw
+                        Collection Service
                       </label>
 
                       <select
@@ -442,11 +447,19 @@ export default function BookingSection() {
                         onChange={handleChange}
                         className={inputClass}
                       >
-                        <option value="Standard">Standard</option>
-                        <option value="Stat">Stat or time-sensitive</option>
-                        <option value="Fasting">Fasting</option>
-                        <option value="Not sure">Not sure</option>
+                        {drawServices.map(service => (
+                          <option key={service.value} value={service.value}>
+                            {service.label} - {money(service.fee)}
+                          </option>
+                        ))}
                       </select>
+                      {selectedService.description && (
+                        <div className="mt-3 space-y-2 text-sm text-foreground/70">
+                          <p>{selectedService.description}</p>
+                          <p>Shipping and the first 25 one-way driving miles are included. Additional miles are $0.75 each. Laboratory testing fees are separate.</p>
+                          <p>Please contact us at (402) 739-9898 before booking to confirm your kit requirements and laboratory destinations. Have your kit, lab orders, and instructions ready. Additional household members require separate bookings.</p>
+                        </div>
+                      )}
                     </div>
 
                     <fieldset>

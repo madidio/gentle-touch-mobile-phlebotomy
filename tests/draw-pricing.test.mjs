@@ -8,9 +8,11 @@ test('draw fees match advertised prices and reject unsupported types',()=>{
  assert.equal(collectionFee(),8000);
  for(const type of ['Standard','Fasting','Not sure'])assert.equal(collectionFee(type),8000);
  assert.equal(collectionFee('Stat'),12000);
+ assert.equal(collectionFee('Specialty kit'),12000);
+ assert.equal(collectionFee('Specialty kit and routine'),18000);
  assert.throws(()=>collectionFee('Other'),e=>e.status===400);
 });
-for(const action of ['checkout','invoice'])for(const [total,collection] of [[8086,8000],[12086,12000]])test(`${action} sends stored collection ${collection} and mileage separately`,async()=>{
+for(const action of ['checkout','invoice'])for(const [total,collection] of [[8086,8000],[12086,12000],[18086,18000]])test(`${action} sends stored collection ${collection} and mileage separately`,async()=>{
  const old={enabled:process.env.PAYMENTS_ENABLED,url:process.env.APP_URL};
  process.env.PAYMENTS_ENABLED='true';process.env.APP_URL='https://example.invalid';
  try{
